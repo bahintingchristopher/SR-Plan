@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
 type LoginFormProps = {
@@ -8,79 +9,79 @@ type LoginFormProps = {
 };
 
 export default function LoginForm({ nextPath }: LoginFormProps) {
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
+  const router = useRouter();
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
-  const [isSending, setIsSending] = useState(false);
+  const [isSigningIn, setIsSigningIn] = useState(false);
 
-  async function sendSignInLink(event: FormEvent<HTMLFormElement>) {
+  async function signIn(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setMessage("");
     setErrorMessage("");
-    setIsSending(true);
+    setIsSigningIn(true);
 
     try {
       const supabase = createClient();
-      const callback = new URL("/auth/confirm", window.location.origin);
-      callback.searchParams.set("next", nextPath);
+      const raw = username.trim();
+      const email = raw.includes("@") ? raw : `${raw.toLowerCase()}@users.local`;
 
-      const { error } = await supabase.auth.signInWithOtp({
+      const { error } = await supabase.auth.signInWithPassword({
         email,
-        options: {
-          shouldCreateUser: false,
-          emailRedirectTo: callback.toString(),
-        },
+        password,
       });
 
       if (error) {
         throw error;
       }
 
-      setMessage(
-        "If this email has an invited account, a sign-in link is on its way.",
-      );
+      router.push(nextPath);
+      router.refresh();
     } catch (error) {
       setErrorMessage(
-        error instanceof Error
-          ? error.message
-          : "We could not send the sign-in link. Please try again.",
+        error instanceof Error ? error.message : "Could not sign in. Please try again.",
       );
-    } finally {
-      setIsSending(false);
+      setIsSigningIn(false);
     }
   }
 
   return (
-    <form className="auth-form" onSubmit={sendSignInLink}>
-      <label className="text-field" htmlFor="login-email">
-        <span>Email address</span>
+    <form className="auth-form" onSubmit={signIn}>
+      <label className="text-field" htmlFor="login-username">
+        <span>Username</span>
         <input
-          id="login-email"
-          name="email"
-          type="email"
-          autoComplete="email"
+          id="login-username"
+          name="username"
+          type="text"
+          autoComplete="username"
           autoCapitalize="none"
           spellCheck={false}
-          placeholder="you@example.com"
           required
-          value={email}
-          onChange={(event) => setEmail(event.currentTarget.value)}
+          value={username}
+          onChange={(event) => setUsername(event.currentTarget.value)}
         />
       </label>
 
-      {message && (
-        <p className="auth-success" role="status" aria-live="polite">
-          {message}
-        </p>
-      )}
+      <label className="text-field" htmlFor="login-password">
+        <span>Password</span>
+        <input
+          id="login-password"
+          name="password"
+          type="password"
+          autoComplete="current-password"
+          required
+          value={password}
+          onChange={(event) => setPassword(event.currentTarget.value)}
+        />
+      </label>
+
       {errorMessage && (
         <p className="auth-error" role="alert" aria-live="assertive">
           {errorMessage}
         </p>
       )}
 
-      <button className="auth-submit" type="submit" disabled={isSending}>
-        {isSending ? "Sending link..." : "Email sign-in link"}
+      <button className="auth-submit" type="submit" disabled={isSigningIn}>
+        {isSigningIn ? "Signing in..." : "Sign in"}
       </button>
     </form>
   );

@@ -8,30 +8,47 @@ export const metadata: Metadata = {
 };
 
 type LoginPageProps = {
-  searchParams: Promise<{ next?: string | string[]; link?: string | string[] }>;
+  searchParams: Promise<{
+    next?: string | string[];
+    link?: string | string[];
+    error_code?: string | string[];
+    error_description?: string | string[];
+  }>;
 };
 
-function linkMessage(value: string | undefined) {
-  if (value === "expired") {
+function pick(value: string | string[] | undefined) {
+  return Array.isArray(value) ? value[0] : value;
+}
+
+function linkMessage(
+  link: string | undefined,
+  errorCode: string | undefined,
+  errorDescription: string | undefined,
+) {
+  if (link === "expired" || errorCode === "otp_expired") {
     return "That sign-in link has expired or was already used. Please request a new one.";
   }
-  if (value === "invalid") {
+  if (link === "invalid") {
     return "That sign-in link is invalid. Please request a new one.";
+  }
+  if (errorCode === "access_denied") {
+    return "Sign-in link was denied. Please request a new link.";
+  }
+  if (errorDescription) {
+    return errorDescription.replace(/\+/g, " ");
   }
   return null;
 }
 
 export default async function LoginPage({ searchParams }: LoginPageProps) {
   const parameters = await searchParams;
-  const requestedPath = Array.isArray(parameters.next)
-    ? parameters.next[0]
-    : parameters.next;
-  const requestedLink = Array.isArray(parameters.link)
-    ? parameters.link[0]
-    : parameters.link;
-  const nextPath = safeRedirectPath(requestedPath);
+  const nextPath = safeRedirectPath(pick(parameters.next));
   const isConfigured = isSupabaseConfigured();
-  const linkError = linkMessage(requestedLink);
+  const linkError = linkMessage(
+    pick(parameters.link),
+    pick(parameters.error_code),
+    pick(parameters.error_description),
+  );
 
   return (
     <main className="auth-page">
@@ -51,8 +68,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
           <p className="eyebrow">Private member access</p>
           <h1>Sign in</h1>
           <p className="intro">
-            Enter your invited email address. We&apos;ll send a secure,
-            one-time sign-in link.
+            Enter your username and password to access your plan.
           </p>
 
           {linkError && (
@@ -75,10 +91,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
               <path d="M10 2.2 4 4.7v4.1c0 3.8 2.5 7 6 8.2 3.5-1.2 6-4.4 6-8.2V4.7l-6-2.5Z" />
               <path d="m7.3 10 1.8 1.8 3.7-3.8" />
             </svg>
-            <p>
-              Invite-only access. Contact your site administrator if you need an
-              account.
-            </p>
+            <p>Private access. Contact your administrator for an account.</p>
           </div>
         </section>
       </div>
