@@ -59,6 +59,9 @@ export default function LoginForm({ nextPath }: LoginFormProps) {
           name="email"
           type="email"
           autoComplete="email"
+          autoCapitalize="none"
+          spellCheck={false}
+          placeholder="you@example.com"
           required
           value={email}
           onChange={(event) => setEmail(event.currentTarget.value)}
@@ -66,18 +69,18 @@ export default function LoginForm({ nextPath }: LoginFormProps) {
       </label>
 
       {message && (
-        <p className="auth-success" role="status">
+        <p className="auth-success" role="status" aria-live="polite">
           {message}
         </p>
       )}
       {errorMessage && (
-        <p className="auth-error" role="alert">
+        <p className="auth-error" role="alert" aria-live="assertive">
           {errorMessage}
         </p>
       )}
 
       <button className="auth-submit" type="submit" disabled={isSending}>
-        {isSending ? "Sending link..." : "Email me a sign-in link"}
+        {isSending ? "Sending link..." : "Email sign-in link"}
       </button>
     </form>
   );

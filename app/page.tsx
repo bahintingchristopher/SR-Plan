@@ -1,6 +1,7 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
+import SignOutButton from "./sign-out-button";
 
 const incomeFields = [
   { id: "household-income", label: "Income from all household members" },
@@ -113,17 +114,20 @@ export default function Home() {
             can assist you.
           </p>
         </div>
-        <button
-          className="print-button"
-          type="button"
-          onClick={() => window.print()}
-        >
-          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <path d="M5.5 7V2.8h9V7M5.5 14H3.7a1.7 1.7 0 0 1-1.7-1.7V8.7A1.7 1.7 0 0 1 3.7 7h12.6A1.7 1.7 0 0 1 18 8.7v3.6a1.7 1.7 0 0 1-1.7 1.7h-1.8" />
-            <path d="M5.5 11.5h9v5.7h-9zM15 9.7h.01" />
-          </svg>
-          Print plan
-        </button>
+        <div className="header-actions">
+          <SignOutButton />
+          <button
+            className="print-button"
+            type="button"
+            onClick={() => window.print()}
+          >
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M5.5 7V2.8h9V7M5.5 14H3.7a1.7 1.7 0 0 1-1.7-1.7V8.7A1.7 1.7 0 0 1 3.7 7h12.6A1.7 1.7 0 0 1 18 8.7v3.6a1.7 1.7 0 0 1-1.7 1.7h-1.8" />
+              <path d="M5.5 11.5h9v5.7h-9zM15 9.7h.01" />
+            </svg>
+            Print plan
+          </button>
+        </div>
       </header>
 
       <div className="privacy-note">
@@ -136,11 +140,11 @@ export default function Home() {
           not sent to a server. Print it when you&apos;re ready to share it.
         </p>
       </div>
-
+            <span className="step-number">00</span>
       <form className="plan-form" onSubmit={(event) => event.preventDefault()}>
         <section className="form-section member-section" aria-labelledby="member-heading">
           <div className="section-heading">
-            <span className="step-number">✦</span>
+            <span className="step-number">âœ¦</span>
             <div>
               <p className="section-kicker">Let&apos;s begin</p>
               <h2 id="member-heading">Member information</h2>
@@ -376,10 +380,10 @@ export default function Home() {
             </label>
           </div>
         </section>
-
+            <span className="step-number">06</span>
         <section className="form-section commitment-section" aria-labelledby="commitment-heading">
           <div className="section-heading">
-            <span className="step-number">✓</span>
+            <span className="step-number">âœ“</span>
             <div>
               <p className="section-kicker">Your next steps start here</p>
               <h2 id="commitment-heading">Commitment</h2>
