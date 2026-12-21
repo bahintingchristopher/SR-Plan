@@ -218,6 +218,41 @@ h1 {
   height: 44px;
 }
 
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  padding-right: 46px;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #6a7d74;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.password-toggle:hover {
+  background: #f0f5f2;
+  color: var(--green-deep);
+}
+
+.password-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
 .auth-submit {
   width: 100%;
   min-height: 44px;
