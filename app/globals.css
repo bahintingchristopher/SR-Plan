@@ -687,6 +687,7 @@ h1 {
   margin-left: 52px;
   border: 1px solid var(--line);
   border-radius: 9px;
+  -webkit-overflow-scrolling: touch;
 }
 
 .action-table {
@@ -791,10 +792,17 @@ h1 {
   clip-path: inset(50%);
 }
 
-@media (max-width: 720px) {
+@media screen and (max-width: 900px) {
+  .financial-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media screen and (max-width: 720px) {
   .page-shell {
-    width: min(100% - 28px, 600px);
-    padding-top: 30px;
+    width: min(100% - 28px, 760px);
+    padding-top: 28px;
+    padding-bottom: 28px;
   }
 
   .page-header {
@@ -816,14 +824,15 @@ h1 {
 
   .header-actions {
     width: 100%;
-    margin: -2px 0 0 60px;
+    margin: -2px 0 0 0;
+    justify-content: flex-start;
   }
 
-  .print-button {
-    margin: 0;
+  .header-actions .signout-button,
+  .header-actions .print-button {
+    flex: 1 1 160px;
   }
 
-  .financial-grid,
   .prompt-grid {
     grid-template-columns: 1fr;
   }
@@ -843,7 +852,7 @@ h1 {
   }
 
   .form-section {
-    padding: 21px 17px 22px;
+    padding: 20px 16px 22px;
   }
 
   .section-heading {
@@ -860,28 +869,138 @@ h1 {
     height: 34px;
     border-radius: 10px;
   }
+
+  .action-table-wrap {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .action-table,
+  .action-table tbody,
+  .action-table tr,
+  .action-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .action-table {
+    min-width: 0;
+  }
+
+  .action-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .action-table tbody {
+    display: grid;
+    gap: 10px;
+  }
+
+  .action-table tr {
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: #fcfdfb;
+  }
+
+  .action-table td {
+    padding: 0;
+    border-top: 0;
+  }
+
+  .action-table td + td {
+    margin-top: 10px;
+  }
+
+  .action-table td .visually-hidden {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0 0 5px;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    clip-path: none;
+    display: block;
+    color: #43584e;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .action-table td input {
+    height: 40px;
+    border: 1px solid #dfe6df;
+    background: #fff;
+  }
+
+  .text-field input,
+  .amount-field input,
+  .action-table td input,
+  .auth-form .text-field input {
+    font-size: 16px;
+  }
+
+  .save-bar {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .save-button {
+    width: 100%;
+  }
+
+  .save-status {
+    min-height: 0;
+    text-align: center;
+  }
 }
 
-@media (max-width: 460px) {
+@media screen and (max-width: 560px) {
+  .reduction-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    align-items: stretch;
+    padding: 10px 0;
+  }
+
+  .reduction-row .amount-field {
+    grid-template-columns: minmax(0, 1fr) 108px;
+    min-height: 0;
+  }
+
+  .reduction-row .amount-field > span {
+    display: block;
+    color: #52665a;
+    font-size: 10px;
+  }
+}
+
+@media screen and (max-width: 460px) {
   .page-shell {
-    width: min(100% - 22px, 420px);
-    padding-top: 22px;
+    width: min(100% - 20px, 420px);
+    padding-top: 20px;
   }
 
   .auth-page {
-    padding: 24px 14px;
+    padding: 20px 14px;
   }
 
   .auth-card {
-    padding: 24px 18px;
+    padding: 22px 16px;
   }
 
   .auth-brand {
-    margin-bottom: 18px;
+    margin-bottom: 16px;
   }
 
   h1 {
-    font-size: 29px;
+    font-size: 28px;
   }
 
   .intro {
@@ -893,6 +1012,10 @@ h1 {
     padding: 11px 12px;
   }
 
+  .card-heading {
+    align-items: flex-start;
+  }
+
   .financial-fields,
   .reduction-fields {
     padding-right: 10px;
@@ -900,18 +1023,22 @@ h1 {
   }
 
   .amount-field {
-    grid-template-columns: minmax(0, 1fr) 91px;
-    gap: 7px;
+    grid-template-columns: minmax(0, 1fr) 96px;
+    gap: 8px;
     font-size: 10px;
   }
 
-  .reduction-row {
-    grid-template-columns: minmax(0, 1fr) 108px;
-    gap: 4px;
+  .reduction-row .amount-field {
+    grid-template-columns: minmax(0, 1fr) 96px;
   }
 
-  .reduction-row .amount-field {
-    grid-template-columns: 1fr;
+  .total-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .total-row strong {
+    align-self: flex-end;
   }
 
   .signature-grid {
@@ -919,6 +1046,10 @@ h1 {
     gap: 11px;
   }
 
+  .header-actions .signout-button,
+  .header-actions .print-button {
+    flex-basis: 100%;
+  }
 }
 
 @media print {
