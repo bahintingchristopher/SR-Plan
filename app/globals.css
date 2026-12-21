@@ -1049,3 +1049,47 @@ h1 {
   }
 
 }
+
+.save-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 6px;
+  padding: 14px 0 4px;
+}
+
+.save-status {
+  min-height: 20px;
+  font-size: 13px;
+}
+
+.save-muted { color: var(--muted); }
+.save-success { color: #2f6552; font-weight: 600; }
+.save-error { color: #8a3d34; font-weight: 600; }
+
+.save-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 130px;
+  padding: 10px 18px;
+  border: 1px solid var(--green);
+  border-radius: 9px;
+  background: var(--green);
+  color: #fff;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.save-button:hover:not(:disabled) {
+  border-color: var(--green-deep);
+  background: var(--green-deep);
+}
+
+.save-button:disabled { opacity: 0.7; cursor: default; }
+
+@media print {
+  .save-bar { display: none; }
+}
