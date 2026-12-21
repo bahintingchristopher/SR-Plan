@@ -577,6 +577,12 @@ h1 {
   font-size: 15px;
 }
 
+.net-balance-row {
+  border-top-color: #d7e2d8;
+  background: #fbfdfb;
+  color: #234f40;
+}
+
 .reduction-card {
   margin-top: 14px;
 }

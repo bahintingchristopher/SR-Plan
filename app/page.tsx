@@ -94,6 +94,7 @@ export default function Home() {
     0,
   );
   const selfReliancePlanAmount = expenseTotal - reducedExpenseTotal;
+  const netBalance = selfReliancePlanAmount - incomeTotal;
 
   return (
     <main className="page-shell">
@@ -266,6 +267,10 @@ export default function Home() {
             <div className="total-row plan-total-row" aria-live="polite">
               <span>Self-Reliance Plan Amount</span>
               <strong>{formatAmount(selfReliancePlanAmount)}</strong>
+            </div>
+            <div className="total-row net-balance-row" aria-live="polite">
+              <span>NET BALANCE</span>
+              <strong>{formatAmount(netBalance)}</strong>
             </div>
           </div>
         </section>
