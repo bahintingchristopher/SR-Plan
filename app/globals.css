@@ -578,9 +578,16 @@ h1 {
 }
 
 .net-balance-row {
-  border-top-color: #d7e2d8;
-  background: #fbfdfb;
-  color: #234f40;
+  border-top-color: transparent;
+  color: #fff;
+}
+
+.net-balance-positive {
+  background: #1f5fa8;
+}
+
+.net-balance-negative {
+  background: #c83a2a;
 }
 
 .reduction-card {

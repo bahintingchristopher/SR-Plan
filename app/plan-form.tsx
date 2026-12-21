@@ -126,7 +126,7 @@ export default function PlanForm({ initialData }: { initialData: PlanFormData })
   const expenseTotal = expenseFields.reduce((total, field) => total + amountValue(amounts[field.id]), 0);
   const reducedExpenseTotal = reducedExpenseFields.reduce((total, field) => total + amountValue(amounts[field.id]), 0);
   const selfReliancePlanAmount = expenseTotal - reducedExpenseTotal;
-  const netBalance = selfReliancePlanAmount - incomeTotal;
+  const netBalance = incomeTotal - selfReliancePlanAmount;
 
   return (
     <main className="page-shell">
@@ -281,7 +281,10 @@ export default function PlanForm({ initialData }: { initialData: PlanFormData })
               <span>Self-Reliance Plan Amount</span>
               <strong>{formatAmount(selfReliancePlanAmount)}</strong>
             </div>
-            <div className="total-row net-balance-row" aria-live="polite">
+            <div
+              className={`total-row net-balance-row ${netBalance >= 0 ? "net-balance-positive" : "net-balance-negative"}`}
+              aria-live="polite"
+            >
               <span>NET BALANCE</span>
               <strong>{formatAmount(netBalance)}</strong>
             </div>
